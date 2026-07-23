@@ -13,6 +13,25 @@ class CodexProcessJobs < Formula
     bin.install_symlink libexec/"scripts/npm-cli.mjs" => "codex-process-jobs"
   end
 
+  def caveats
+    <<~EOS
+      Homebrew installed the versioned management command. It did not install or
+      update the Codex plugin snapshot.
+
+      Tell Codex:
+        Finish installing or updating Codex Process Jobs on this host. Run the
+        read-only preview first, preserve or explicitly choose my agent-policy
+        scope, and ask before applying it.
+
+      Or inspect the two-phase commands:
+        codex-process-jobs install --help
+        codex-process-jobs update --help
+
+      After applying, restart every Codex client, review /hooks, and start a fresh
+      task.
+    EOS
+  end
+
   test do
     assert_equal version.to_s, shell_output("#{bin}/codex-process-jobs version").strip
     assert_match "Doctor is read-only and made no changes.", shell_output("#{bin}/codex-process-jobs doctor")
