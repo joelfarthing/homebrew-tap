@@ -1,8 +1,8 @@
 class CodexProcessJobs < Formula
   desc "Durable detached process jobs for Codex"
   homepage "https://github.com/joelfarthing/codex-process-jobs"
-  url "https://github.com/joelfarthing/codex-process-jobs/releases/download/v0.2.0/codex-process-jobs-0.2.0.tgz"
-  sha256 "c9586043ce50983cf6ec18b91e4898feed79e8c2cb2cf57ee0016060ee4b5e3c"
+  url "https://github.com/joelfarthing/codex-process-jobs/releases/download/v0.2.1/codex-process-jobs-0.2.1.tgz"
+  sha256 "fe98fd4d4ccb8c999febc73fed9abd3589d32447a85570699924378355a9796b"
   license "Apache-2.0"
 
   depends_on "node"
