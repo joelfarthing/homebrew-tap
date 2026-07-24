@@ -6,18 +6,17 @@ This tap provides versioned Homebrew formulae for Joel Farthing's public project
 
 [Codex Process Jobs](https://github.com/joelfarthing/codex-process-jobs) lets Codex detach long-running local commands, release the assigning turn, and return conversationally when the process finishes.
 
-Install the command-line release on macOS or Linux:
+> **Deprecated July 24, 2026:** Homebrew distribution is frozen at CPJ 0.2.2
+> and will not receive later releases. Install and update Codex Process Jobs
+> through the OpenAI Plugins Directory instead.
 
-```bash
-brew install joelfarthing/tap/codex-process-jobs
-```
+Existing Homebrew users should let tracked jobs finish, remove the personal CPJ
+provider, run `brew uninstall codex-process-jobs`, restart Codex, and install
+**Codex Process Jobs** from the Plugins Directory. After the directory
+installation, restart or reload Codex, review `/hooks`, and verify a harmless
+job in a fresh task.
 
-Then run the plugin installer's read-only preview:
-
-```bash
-codex-process-jobs install
-```
-
-Review the plan and explicitly choose the optional agent-policy scope (`global`, `project`, or `none`) before applying it. Homebrew itself does not modify Codex configuration or any `AGENTS.md`.
-
-See the project's [installation guide](https://github.com/joelfarthing/codex-process-jobs#installation) for the complete preview, consent, restart, and hook-approval flow.
+The 0.2.2 formula remains available during Homebrew's warning-stage deprecation
+to avoid breaking existing installations abruptly. See the project's
+[migration guide](https://github.com/joelfarthing/codex-process-jobs#migrating-from-the-deprecated-homebrew-provider)
+for the complete provider-removal and verification flow.

@@ -4,6 +4,7 @@ class CodexProcessJobs < Formula
   url "https://github.com/joelfarthing/codex-process-jobs/releases/download/v0.2.2/codex-process-jobs-0.2.2.tgz"
   sha256 "c4737d08958fd91cad0094f2584cb06a3f668c1065d90f3f4917fb133de80a77"
   license "Apache-2.0"
+  deprecate! date: "2026-07-24", because: "is now distributed through the OpenAI Plugins Directory"
 
   depends_on "node"
 
@@ -15,20 +16,18 @@ class CodexProcessJobs < Formula
 
   def caveats
     <<~EOS
-      Homebrew installed the versioned management command. It did not install or
-      update the Codex plugin snapshot.
+      Homebrew distribution is deprecated and frozen at CPJ 0.2.2. Future
+      releases are distributed through the OpenAI Plugins Directory.
 
-      Tell Codex:
-        Finish installing or updating Codex Process Jobs on this host. Run the
-        read-only preview first, preserve or explicitly choose my agent-policy
-        scope, and ask before applying it.
+      To migrate:
+        1. Let tracked jobs finish.
+        2. Remove the personal Codex Process Jobs provider.
+        3. Run: brew uninstall codex-process-jobs
+        4. Restart Codex.
+        5. Install Codex Process Jobs from the Plugins Directory.
+        6. Restart again, review /hooks, and verify a fresh task.
 
-      Or inspect the two-phase commands:
-        codex-process-jobs install --help
-        codex-process-jobs update --help
-
-      After applying, restart every Codex client, review /hooks, and start a fresh
-      task.
+      The optional managed AGENTS.md block is provider-independent and may remain.
     EOS
   end
 
